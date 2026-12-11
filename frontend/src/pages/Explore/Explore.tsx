@@ -37,7 +37,7 @@ export function Explore() {
 
   return <>
     <section className="relative isolate flex min-h-[calc(100svh-5.5rem)] items-center overflow-hidden border-b border-white/[0.06]">
-      <CinematicBackdrop videoSrc="/media/explore-background.mp4" />
+      <CinematicBackdrop videoSrc="/media/travel-background.mp4" />
       <Container className="py-14 sm:py-20 lg:py-24">
         <motion.div initial={reduced ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .55 }} className="max-w-3xl">
           <nav aria-label="Breadcrumb" className="mb-8 text-xs text-slate-400"><Link to="/" className="hover:text-white">Home</Link><span className="mx-2 text-slate-600">/</span><span className="text-slate-200">Explore</span></nav>

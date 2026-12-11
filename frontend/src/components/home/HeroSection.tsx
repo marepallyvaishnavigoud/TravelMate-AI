@@ -9,7 +9,7 @@ export function HeroSection() {
   const reduceMotion = useReducedMotion()
   return <>
     <section id="home" className="relative isolate flex min-h-[calc(100svh-5.5rem)] items-center overflow-hidden border-b border-white/[0.06]">
-      <CinematicBackdrop />
+      <CinematicBackdrop videoSrc="/media/travel-background.mp4" />
       <Container className="relative pb-28 pt-28 sm:pb-36 sm:pt-36 lg:pb-40">
         <motion.div initial={reduceMotion ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: 'easeOut' }} className="max-w-3xl">
           <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#07101c]/40 px-3.5 py-2 text-xs font-medium text-slate-100 backdrop-blur"><Sparkles size={14} className="text-cyan-200" aria-hidden="true" /> AI-powered travel planning</div>
