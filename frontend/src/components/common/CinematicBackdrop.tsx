@@ -20,7 +20,7 @@ const scenes = [
 ]
 
 /** Muted, looping travel footage with a local, reduced-motion-safe fallback. */
-export function CinematicBackdrop() {
+export function CinematicBackdrop({ videoSrc }: { videoSrc?: string }) {
   const reducedMotion = useReducedMotion()
   const videoRefs = useRef<Array<HTMLVideoElement | null>>([null, null])
   const [activeSlot, setActiveSlot] = useState<0 | 1>(0)
@@ -51,12 +51,18 @@ export function CinematicBackdrop() {
   }, [activeSlot, sceneIndexes])
 
   return <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden bg-[#07101c]">
-    <img src={scenes[0].poster} alt="" className="absolute inset-0 size-full object-cover" />
-    {!reducedMotion && ([0, 1] as const).map((slot) => {
-      const item = scenes[sceneIndexes[slot]]
-      const active = slot === activeSlot
-      return <video key={slot} ref={(element) => { videoRefs.current[slot] = element }} src={item.src} aria-label={item.alt} className={`absolute inset-0 size-full object-cover object-center brightness-[1.32] contrast-[1.04] saturate-[1.16] transition-opacity duration-1000 ease-in-out ${active ? 'opacity-100' : 'opacity-0'}`} autoPlay={active} muted playsInline preload="auto" poster={item.poster} onEnded={active ? advanceScene : undefined} />
-    })}
+    {videoSrc ? (
+      <video src={videoSrc} className="absolute inset-0 size-full object-cover object-center brightness-[1.32] contrast-[1.04] saturate-[1.16]" autoPlay={!reducedMotion} loop muted playsInline preload="auto" />
+    ) : (
+      <>
+        <img src={scenes[0].poster} alt="" className="absolute inset-0 size-full object-cover" />
+        {!reducedMotion && ([0, 1] as const).map((slot) => {
+          const item = scenes[sceneIndexes[slot]]
+          const active = slot === activeSlot
+          return <video key={slot} ref={(element) => { videoRefs.current[slot] = element }} src={item.src} aria-label={item.alt} className={`absolute inset-0 size-full object-cover object-center brightness-[1.32] contrast-[1.04] saturate-[1.16] transition-opacity duration-1000 ease-in-out ${active ? 'opacity-100' : 'opacity-0'}`} autoPlay={active} muted playsInline preload="auto" poster={item.poster} onEnded={active ? advanceScene : undefined} />
+        })}
+      </>
+    )}
     <div className="absolute inset-0 bg-gradient-to-r from-[#030712]/55 via-[#030712]/20 to-transparent" />
     <div className="absolute inset-0 bg-gradient-to-t from-[#030712]/45 via-transparent to-[#030712]/5" />
   </div>

@@ -24,11 +24,21 @@ const allowedOrigins = [
   'http://localhost:5173',
 ].filter((origin): origin is string => Boolean(origin))
 
+function isLocalDevelopmentOrigin(origin: string): boolean {
+  if (process.env.NODE_ENV === 'production') return false
+  try {
+    const url = new URL(origin)
+    return url.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(url.hostname)
+  } catch {
+    return false
+  }
+}
+
 app.disable('x-powered-by')
 app.use(helmet())
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin) || origin.endsWith('.vercel.app')) {
+    if (!origin || allowedOrigins.includes(origin) || isLocalDevelopmentOrigin(origin) || origin.endsWith('.vercel.app')) {
       callback(null, true)
     } else {
       callback(new Error('Not allowed by CORS'))
